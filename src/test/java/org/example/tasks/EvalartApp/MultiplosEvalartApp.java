@@ -4,10 +4,8 @@ import lombok.SneakyThrows;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
-import net.serenitybdd.screenplay.actions.Enter;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import pe.interbank.ccd.userInterface.EvalartApp.CiclosEvalartAppPage;
 
 import java.util.List;
 import java.util.stream.Collectors;

@@ -6,10 +6,7 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
-import net.serenitybdd.screenplay.actions.Hit;
-import org.openqa.selenium.Keys;
-import pe.interbank.ccd.userInterface.EvalartApp.LoginPageEvalartApp;
-import pe.interbank.ccd.userInterface.LoginPage;
+import org.example.userInterface.Navisaf.LoginPageEvalartApp;
 
 public class LoginFormEvalartApp implements Task {
 

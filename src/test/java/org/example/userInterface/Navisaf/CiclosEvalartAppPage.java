@@ -1,4 +1,4 @@
-package org.example.userInterface.EvalartApp;
+package org.example.userInterface.Navisaf;
 
 import net.serenitybdd.screenplay.targets.Target;
 import net.thucydides.core.pages.PageObject;

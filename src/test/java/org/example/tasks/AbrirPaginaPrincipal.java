@@ -1,4 +1,4 @@
-package org.example.tasks.EvalartApp;
+package org.example.tasks;
 
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;

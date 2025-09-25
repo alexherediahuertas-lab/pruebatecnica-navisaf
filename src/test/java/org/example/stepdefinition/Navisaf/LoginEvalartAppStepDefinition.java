@@ -1,4 +1,4 @@
-package org.example.stepdefinition.EvalartApp;
+package org.example.stepdefinition.Navisaf;
 
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.Before;
@@ -16,7 +16,7 @@ import org.openqa.selenium.WebDriver;
 import org.example.question.ElementIsVisible;
 import org.example.tasks.AbrirPaginaPrincipal;
 import org.example.tasks.EvalartApp.LoginFormEvalartApp;
-import org.example.userInterface.EvalartApp.LoginPageEvalartApp;
+import org.example.userInterface.Navisaf.LoginPageEvalartApp;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.*;

@@ -1,4 +1,4 @@
-package org.example.stepdefinition.EvalartApp;
+package org.example.stepdefinition.Navisaf;
 
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
@@ -16,7 +16,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.example.tasks.EvalartApp.CiclosEvalartApp;
 import org.example.tasks.EvalartApp.MultiplosEvalartApp;
-import org.example.userInterface.EvalartApp.CiclosEvalartAppPage;
+import org.example.userInterface.Navisaf.CiclosEvalartAppPage;
 import org.example.util.EvalartApp.UtilsEvalartApp;
 
 import java.util.List;

@@ -1,27 +1,42 @@
-@CompraUnProductoYVariosProductos
-Feature: Flujo de compra en SauceDemo
-  Como usuario de SauceDemo
-  Quiero poder iniciar sesión, seleccionar productos y completar la compra
-  Para validar que los datos del producto (nombre y precio) se mantengan consistentes durante todo el flujo
+Feature: CRUD de usuarios en Reqres
+  Como postulante de Navisaf
+  Quiero realizar operaciones CRUD sobre usuarios
+  Para validar que la API funciona correctamente
 
   Background:
-    Given que el usuario accede a la página SauceDemo
-    When inicia sesión con credenciales válidas
-    Then se loguea ubicándose en el apartado de Swag Labs - Products
+    Given la API de Reqres está disponible en "https://reqres.in/api"
 
+  @create
+  Scenario: Crear un nuevo usuario
+    When creo un usuario con los datos:
+      | name | job        |
+      | Luis | Developer  |
+    Then la respuesta debe tener el código 201
+    And la respuesta debe contener el campo "id"
+    And la respuesta debe contener el campo "createdAt"
 
-  @compra_un_producto
-  Scenario: Comprar un producto y verificar consistencia de datos
-    Given que el usuario selecciona un producto cualquiera
-    Then el producto debe mostrarse en el carrito con el mismo nombre y precio
-    When procede al checkout e ingresa sus datos de cliente
-    Then el resumen de compra debe mostrar los productos con sus nombre y precio y el total correcto
-    And la compra debe completarse exitosamente
+  @read
+  Scenario: Consultar un usuario existente
+    When consulto el usuario con id 2
+    Then la respuesta debe tener el código 200
+    And la respuesta debe contener el campo "data.email"
 
-  @compra_varios_productos
-  Scenario: Comprar varios productos y verificar consistencia de datos
-    Given que el usuario selecciona varios productos cualquiera
-    Then los productos deben mostrarse en el carrito con el mismo nombre y precio
-    When procede al checkout e ingresa sus datos de cliente
-    Then el resumen de compra debe mostrar los productos con sus nombre y precio y el total correcto
-    And la compra debe completarse exitosamente
+  @update
+  Scenario: Actualizar un usuario con PUT
+    When actualizo el usuario con id 2 con los datos:
+      | name | job        |
+      | Luis | QA Engineer |
+    Then la respuesta debe tener el código 200
+    And la respuesta debe contener el campo "updatedAt"
+
+  @patch
+  Scenario: Actualizar parcialmente un usuario con PATCH
+    When actualizo parcialmente el usuario con id 2 con los datos:
+      | job | Senior QA |
+    Then la respuesta debe tener el código 200
+    And la respuesta debe contener el campo "updatedAt"
+
+  @delete
+  Scenario: Eliminar un usuario
+    When elimino el usuario con id 2
+    Then la respuesta debe tener el código 204

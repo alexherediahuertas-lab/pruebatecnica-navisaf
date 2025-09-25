@@ -1,33 +1,17 @@
-package pe.interbank.ccd.runner;
+package org.example.runner;
 
 import io.cucumber.junit.CucumberOptions;
+import net.serenitybdd.cucumber.CucumberWithSerenity;
 import org.junit.runner.RunWith;
-import pe.interbank.ads.testing.traceability.manager.TraceabilityManager;
-import pe.interbank.ads.testing.traceability.manager.config.SerenityRunner;
-import pe.interbank.ads.testing.traceability.manager.exception.TraceabilityException;
-import pe.interbank.ads.testing.traceability.manager.utils.RunAfter;
-import pe.interbank.ads.testing.traceability.manager.utils.RunBefore;
 
-import java.io.IOException;
-
-@RunWith(SerenityRunner.class)
+@RunWith(CucumberWithSerenity.class)
 @CucumberOptions(features = "src/test/resources/features/",
         plugin = {"pretty", "json:target/cucumber/cucumber.json"},
-        glue = "pe.interbank.ccd.stepdefinition",
-        tags = "@ProbandoLoginEvarlarApp",
+        glue = "org.example.stepdefinition",
+        tags = "@CompraUnProductoYVariosProductos",
         snippets = CucumberOptions.SnippetType.CAMELCASE)
-public class CucumberTestSuite  {
-    private static TraceabilityManager traceabilityManager = new TraceabilityManager();
+public class CucumberTestSuite {
 
-    @RunBefore
-    public static void startTraceabilityProcess() throws IOException, TraceabilityException {
-        traceabilityManager.startTraceabilityProcess();
-    }
-
-    @RunAfter
-    public static void completeTraceabilityProcess() throws TraceabilityException {
-        traceabilityManager.completeTraceabilityProcess();
-    }
 }
 
 
