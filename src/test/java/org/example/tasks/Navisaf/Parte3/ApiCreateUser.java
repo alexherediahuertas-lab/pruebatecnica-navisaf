@@ -13,7 +13,7 @@ import org.example.util.Navisaf.ApiTemplate;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 
-public class ApiUsers implements Task {
+public class ApiCreateUser implements Task {
 
 
     private static final String JSON_REQUEST = "/template/users.json";
@@ -22,13 +22,13 @@ public class ApiUsers implements Task {
     private final String job;
 
 
-    public ApiUsers(String name, String job) {
+    public ApiCreateUser(String name, String job) {
         this.name = name;
         this.job = job;
     }
 
-    public static ApiUsers loadData(String name, String job) {
-        return instrumented(ApiUsers.class,name,job);
+    public static ApiCreateUser loadData(String name, String job) {
+        return instrumented(ApiCreateUser.class,name,job);
     }
 
     @Override
@@ -51,7 +51,7 @@ public class ApiUsers implements Task {
         Response response = SerenityRest.lastResponse(); // Obtiene la última respuesta
         System.out.println(response.prettyPrint());
         String idValue = response.jsonPath().getString("id");
-        OnStage.theActorInTheSpotlight().remember("id", idValue);
+        OnStage.theActorInTheSpotlight().remember("idValue", idValue);
         System.out.println("El Id creado es: "+idValue);
 
 

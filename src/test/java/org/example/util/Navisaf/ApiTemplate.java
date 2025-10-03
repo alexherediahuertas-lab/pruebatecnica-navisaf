@@ -1,11 +1,11 @@
-package pe.interbank.ccd.util;
+package org.example.util.Navisaf;
 
 import net.serenitybdd.screenplay.Actor;
 import org.apache.commons.io.IOUtils;
+import org.springframework.core.io.ClassPathResource;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import org.springframework.core.io.ClassPathResource;
 
 public class ApiTemplate {
     public static String URL_BASE = "";

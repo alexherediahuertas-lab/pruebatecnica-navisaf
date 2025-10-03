@@ -1,21 +1,6 @@
-package pe.interbank.ccd.util;
+package org.example.util.Navisaf;
+public final class ApiStatusCodeCommon {
 
-import org.apache.commons.io.IOUtils;
-
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-
-/**
- * The ApiCommon class provides common constants used in API development.
- * It includes status codes commonly used in HTTP responses and error messages customizable per business.
- * @author Joham Romucho
- */
-public final class ApiCommon {
-
-    /**
-     * HTTP status code for Unauthorized (100) response.
-     * It indicates that the client should continue the request or ignore the response if the request is already finished.
-     */
     public static final int STATUS_CODE_CONTINUE = 100;
 
     /**
@@ -280,13 +265,6 @@ public final class ApiCommon {
      * This section is to set the message errors or description of the API that are being tested.
      * It only depends on the business rule of the team.
      */
-    public static final String INVALID_TOKEN_MESSAGE = "invalid_token";
-    public static final String INVALID_TOKEN_DESCRIPTION = "Cannot convert access token to JSON";
-
-    public static final String UNAUTHORIZED_MESSAGE = "unauthorized";
-    public static final String UNAUTHORIZED_DESCRIPTION = "Full authentication is required to access this resource";
-
-
-    private ApiCommon(){    }
+    private ApiStatusCodeCommon(){    }
 
 }

@@ -6,42 +6,45 @@ import net.serenitybdd.rest.SerenityRest;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actors.OnStage;
+import net.serenitybdd.screenplay.rest.interactions.Patch;
 import net.serenitybdd.screenplay.rest.interactions.Post;
 import org.example.endpoint.Endpoint;
 import org.example.util.Navisaf.ApiTemplate;
 
-
 import static net.serenitybdd.screenplay.Tasks.instrumented;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 
-public class ApiCreateUser implements Task {
+public class ApiUpdateUser implements Task {
 
 
     private static final String JSON_REQUEST = "/template/users.json";
 
-    private final String name;
-    private final String job;
+    private final String nameUpdated;
+    private final String jobUpdated;
 
 
-    public ApiCreateUser(String name, String job) {
-        this.name = name;
-        this.job = job;
+    public ApiUpdateUser(String nameUpdated, String jobUpdated) {
+        this.nameUpdated = nameUpdated;
+        this.jobUpdated = jobUpdated;
     }
 
-    public static ApiCreateUser loadData(String name, String job) {
-        return instrumented(ApiCreateUser.class,name,job);
+    public static ApiUpdateUser loadData(String nameUpdated, String jobUpdated) {
+        return instrumented(ApiUpdateUser.class,nameUpdated,jobUpdated);
     }
 
     @Override
     @Step("{0} search all users")
     public <T extends Actor> void performAs(T actor) {
-            actor.attemptsTo(
-                    Post.to(Endpoint.API_CREATE_USER.getEndpoint())
+        String idValue = theActorInTheSpotlight().recall("idValue");
+        actor.attemptsTo(
+                    Patch.to(Endpoint.API_UPDATE_USER.getEndpoint())
                             .with(requestSpecification -> requestSpecification
                                     .header("x-api-key", "reqres-free-v1")
                                         .header("Content-Type", "application/json")
+                                    .pathParams("userId", idValue)
                                     .body(ApiTemplate.getTemplate(JSON_REQUEST)
-                                            .replace("{name}", name)
-                                            .replace("{job}", job)
+                                            .replace("{name}", nameUpdated)
+                                            .replace("{job}", jobUpdated)
 
                                     )
                                     .relaxedHTTPSValidation()
@@ -50,8 +53,6 @@ public class ApiCreateUser implements Task {
 
         Response response = SerenityRest.lastResponse(); // Obtiene la última respuesta
         System.out.println(response.prettyPrint());
-        String idValue = response.jsonPath().getString("id");
-        OnStage.theActorInTheSpotlight().remember("idValue", idValue);
         System.out.println("El Id creado es: "+idValue);
 
 

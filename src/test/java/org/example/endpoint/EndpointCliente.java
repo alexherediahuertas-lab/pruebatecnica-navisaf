@@ -1,4 +1,4 @@
-package pe.interbank.ccd.endpoint;
+package org.example.endpoint;
 
 public enum EndpointCliente {
     API_NATURAL_PERSON_REGISTER("/customers/natural-persons"),

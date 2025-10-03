@@ -4,39 +4,24 @@ Feature: CRUD de usuarios en Reqres
   Para validar que la API funciona correctamente
 
   Background:
-    Given la API de Reqres está disponible en "https://reqres.in/api"
 
-  @create
-  Scenario: Crear un nuevo usuario
-    When creo un usuario con los datos:
-      | name | job        |
-      | Luis | Developer  |
-    Then la respuesta debe tener el código 201
-    And la respuesta debe contener el campo "id"
-    And la respuesta debe contener el campo "createdAt"
 
-  @read
-  Scenario: Consultar un usuario existente
-    When consulto el usuario con id 2
-    Then la respuesta debe tener el código 200
-    And la respuesta debe contener el campo "data.email"
-
-  @update
-  Scenario: Actualizar un usuario con PUT
-    When actualizo el usuario con id 2 con los datos:
-      | name | job        |
-      | Luis | QA Engineer |
-    Then la respuesta debe tener el código 200
-    And la respuesta debe contener el campo "updatedAt"
-
-  @patch
-  Scenario: Actualizar parcialmente un usuario con PATCH
-    When actualizo parcialmente el usuario con id 2 con los datos:
-      | job | Senior QA |
-    Then la respuesta debe tener el código 200
-    And la respuesta debe contener el campo "updatedAt"
-
-  @delete
-  Scenario: Eliminar un usuario
-    When elimino el usuario con id 2
-    Then la respuesta debe tener el código 204
+  @CRUD
+  Scenario Outline: Crear un CRUD, crear, leer, actualizar y eliminar un usuario
+    Given Postulante generará peticiones en la API de Reqres
+    #CREATE-POST
+    When creo un usuario con los datos "<name>", "<job>" al usuario
+    Then la respuesta debe tener el código 201 Created
+    And la respuesta debe contener el campo "id", el campo "createdAt"
+    #READ-GET
+    When consulto el usuario con "id" recién creado
+    Then el response debe tener el código no exitoso: 404 Not Found
+    #UPDATE-PATCH
+    When actualizo al usuario con los datos "<nameUpdated>", "<jobUpdated>"
+    Then la respuesta debe tener el código 200 Ok
+    #DELETE-DELETE
+    When elimino el usuario con id recién creado
+    Then la respuesta debe tener el código 204 No Content
+    Examples:
+      | name | job         | nameUpdated  | jobUpdated    |
+      | Alex | QA Engineer | Alex Heredia | QA Automation |

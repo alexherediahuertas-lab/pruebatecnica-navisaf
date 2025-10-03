@@ -1,4 +1,4 @@
-package pe.interbank.ccd.util;
+package org.example.util.Navisaf;
 
 import io.cucumber.datatable.DataTable;
 import org.apache.commons.io.IOUtils;
@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 /**
  * This class provides utility methods for common operations in Java.
- * It contains methods for loading properties, retrieving templates, queries, and variables,
+ * It contains methods for loading properties, retrieving template, queries, and variables,
  * generating random numbers and codes, converting lists to strings, and parsing data tables.
  * The methods in this class are static and can be accessed without creating an instance of the class.
  * @author Joham Romucho
